@@ -1,11 +1,11 @@
 # 🩺 Diabetic Retinopathy Detection (ML Project)
 
 This project is focused on building a **Machine Learning based system** to detect **Diabetic Retinopathy (DR)** from retinal fundus images.  
-We are following a step-by-step approach, and this README documents the progress so far (**≈50% completed**).
+We followed a step-by-step approach, and this README documents the work done.
 
 ---
 
-## ✅ Current Progress (50% Implementation)
+## Current Progress
 
 ### **Step 1: Dataset Exploration**
 **What we have:**  
@@ -58,7 +58,18 @@ We are following a step-by-step approach, and this README documents the progress
 
 ---
 
-### **Step 5: Model Evaluation**
+### **Step 5: Model Fine-Tuning**
+**What we have:**  
+- Fine-tuned the pretrained ResNet50 model on the retinal image dataset.  
+- Plotted **fine-tuning accuracy curves** to track improvement.  
+
+**Why we do this:**  
+- Fine-tuning adapts the pretrained model to retinal-specific features.  
+- Improves classification performance for DR detection.
+
+---
+
+### **Step 6: Model Evaluation**
 **What we have:**  
 - Predicted on test set images.  
 - Generated **confusion matrix** and **classification report**.  
@@ -70,19 +81,32 @@ We are following a step-by-step approach, and this README documents the progress
 
 ---
 
-### **Step 6: Prediction Function / Inference**
+### **Step 7: Prediction Function / Inference**
 **What we have:**  
 - Created a function to preprocess any new retina image and predict DR or No_DR.  
-- Successfully tested the function on a sample test image.
+- Successfully tested the function on a sample test image.  
+- Saved the fine-tuned model and loaded it for inference.
 
 **Why we do this:**  
 - Allows the model to be used on new images for predictions.  
-- Prepares for future deployment and real-time inference.
+- Saved model can be reused without retraining.
 
 ---
 
-## 🔜 Next Steps (50% → 100%)
-- Fine-tune ResNet50 or try lightweight models (MobileNet) for deployment.  
-- Save and load model for inference.  
-- Build a **UI** (Flask / Streamlit) for user-friendly image upload and prediction.  
-- Evaluate and compare model accuracy vs efficiency for deployment.
+### **Step 8: User Interface (Streamlit)**
+**What we have:**  
+- Built a **Streamlit UI** for user-friendly image upload and prediction.  
+- Interface shows prediction result, confidence score, and DR risk probability.  
+- Added doctor panel features: Dashboard, Add Patient, Generate Report.
+
+**Why we do this:**  
+- Makes the system easy to use for doctors without technical knowledge.  
+- Enables real-time prediction and report generation from retinal images.
+
+---
+
+## Future Scope 
+- Try lightweight models (MobileNet) for faster deployment.  
+- Evaluate and compare model accuracy vs efficiency.  
+- Add explainable AI (e.g., Grad-CAM) to visualize model predictions.  
+- Extend to multi-class DR severity grading using larger datasets.
